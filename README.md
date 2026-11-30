@@ -8,6 +8,9 @@ an interactive dashboard, tests, Docker and CI.
 ![Python](https://img.shields.io/badge/python-3.12-blue) ![XGBoost](https://img.shields.io/badge/model-XGBoost-orange)
 ![FastAPI](https://img.shields.io/badge/API-FastAPI-009688) ![MLflow](https://img.shields.io/badge/tracking-MLflow-0194E2)
 
+### 🔗 [**Try the live demo →**](https://rouaaa0-fraud-detection-mlops-appdashboard-vrri5i.streamlit.app)
+Score real transactions the model has never seen, and see *why* it flags each one.
+
 ## 📊 Results (held-out test set: 56,962 transactions, 99 frauds)
 
 | Model | PR-AUC | ROC-AUC | Precision | Recall | Frauds caught | False alarms |
@@ -109,4 +112,4 @@ The OpenML version does not include the `Time` column.
 
 - Cost-sensitive threshold (a missed fraud costs more than a false alarm)
 - Drift monitoring on incoming transactions (Evidently)
-- Deploy the dashboard publicly (Streamlit Community Cloud / Hugging Face Spaces)
+- Deploy the API publicly (Render / Hugging Face Spaces)
