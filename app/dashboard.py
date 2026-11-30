@@ -3,6 +3,12 @@
 Run locally:  streamlit run app/dashboard.py
 """
 import json
+import sys
+from pathlib import Path
+
+# Make `src/` importable even when the package isn't pip-installed
+# (e.g. on Streamlit Community Cloud, which only installs requirements.txt).
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 import pandas as pd
 import plotly.express as px
@@ -38,7 +44,7 @@ fig = px.bar(comp.reset_index().melt(id_vars="index"), x="variable", y="value", 
              barmode="group", labels={"variable": "", "value": "", "index": "Model"},
              title="XGBoost vs Logistic Regression baseline")
 fig.update_yaxes(range=[0.6, 1])
-st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(fig, width="stretch")
 
 col_a, col_b = st.columns(2)
 col_a.image(str(FIGURES_DIR / "shap_summary.png"), caption="Global feature importance (SHAP)")
@@ -80,4 +86,4 @@ with right:
     fig = px.bar(reasons.iloc[::-1], x="impact", y="feature", color="direction", orientation="h",
                  color_discrete_map={"→ fraud": "#d62728", "→ legit": "#2ca02c"},
                  title="Why? Top factors behind this decision (SHAP)")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
