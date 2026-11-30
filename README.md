@@ -11,6 +11,8 @@ an interactive dashboard, tests, Docker and CI.
 ### 🔗 [**Try the live demo →**](https://rouaaa0-fraud-detection-mlops-appdashboard-vrri5i.streamlit.app)
 Score real transactions the model has never seen, and see *why* it flags each one.
 
+👉 **https://rouaaa0-fraud-detection-mlops-appdashboard-vrri5i.streamlit.app**
+
 ## 📊 Results (held-out test set: 56,962 transactions, 99 frauds)
 
 | Model | PR-AUC | ROC-AUC | Precision | Recall | Frauds caught | False alarms |
