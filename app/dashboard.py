@@ -31,7 +31,9 @@ c4.metric("PR-AUC", f"{best['pr_auc']:.3f}",
           f"+{best['pr_auc'] - metrics['logistic_regression']['pr_auc']:.3f} vs baseline")
 
 comp = pd.DataFrame(metrics).T[["pr_auc", "roc_auc", "precision", "recall", "f1"]]
-comp.index = comp.index.str.replace("_", " ").str.title()
+comp = comp.rename(index={"logistic_regression": "Logistic Regression (baseline)", "xgboost": "XGBoost"},
+                   columns={"pr_auc": "PR-AUC", "roc_auc": "ROC-AUC", "precision": "Precision",
+                            "recall": "Recall", "f1": "F1"})
 fig = px.bar(comp.reset_index().melt(id_vars="index"), x="variable", y="value", color="index",
              barmode="group", labels={"variable": "", "value": "", "index": "Model"},
              title="XGBoost vs Logistic Regression baseline")
