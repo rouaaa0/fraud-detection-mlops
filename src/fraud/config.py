@@ -1,7 +1,10 @@
 """Central place for paths and settings, so every script agrees on them."""
+import os
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+# Project root. Defaults to the repo folder; Docker sets FRAUD_HOME=/app because the
+# package is installed into site-packages there, far from models/ and reports/.
+ROOT = Path(os.environ.get("FRAUD_HOME", Path(__file__).resolve().parents[2]))
 DATA_DIR = ROOT / "data"
 MODELS_DIR = ROOT / "models"
 REPORTS_DIR = ROOT / "reports"
