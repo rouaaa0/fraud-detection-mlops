@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+data/
+mlruns/
+mlflow.db
+.pytest_cache/
+.DS_Store
+*.egg-info/
+LINKEDIN_POST.md
